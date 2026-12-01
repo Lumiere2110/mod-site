@@ -159,6 +159,27 @@ details.slots .tablewrap { padding: 0 6px 6px; }
 mark { background: color-mix(in srgb, var(--accent) 28%, transparent); color: inherit; border-radius: 3px; }
 .hidden { display: none !important; }
 #tocToggle { display: none; }
+/* 能力の中の区切り（概要・パッシブスキル・スキル・画面の表示・技スロット） */
+.ab-sec { margin-top: 14px; }
+.ab-sec > h5 { margin: 0 0 2px; font-size: 14px; letter-spacing: .08em; color: var(--muted); font-weight: 700; display: flex; align-items: center; gap: 8px; }
+.ab-sec > h5::after { content: ""; flex: 1; border-top: 1px solid var(--line); }
+.ab-head .anchor { color: var(--muted); text-decoration: none; font-size: 18px; opacity: .55; }
+.ab-head .anchor:hover { opacity: 1; color: var(--accent); }
+.ab-head .counts { color: var(--muted); font-size: 14px; }
+/* 目次: 系統ごとに能力を開いて見られる。今読んでいる所を強調 */
+nav.toc details { margin: 0; }
+nav.toc details > summary { list-style: none; cursor: pointer; padding: 3px 8px 3px 20px; border-radius: 6px; color: var(--muted); line-height: 1.5; position: relative; }
+nav.toc details > summary::-webkit-details-marker { display: none; }
+nav.toc details > summary::before { content: "▸"; position: absolute; left: 6px; font-size: 12px; top: 6px; }
+nav.toc details[open] > summary::before { content: "▾"; }
+nav.toc details > summary:hover { background: var(--chip); color: var(--ink); }
+nav.toc .ab { padding-left: 38px; font-size: 14.5px; }
+nav.toc a.here, nav.toc details > summary.here { color: var(--accent); background: var(--accent-soft); font-weight: 700; }
+#hits { color: var(--muted); font-size: 14px; white-space: nowrap; }
+#toTop { position: fixed; right: 18px; bottom: 18px; z-index: 8; width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--line); background: var(--paper); color: var(--ink); font-size: 20px; cursor: pointer; box-shadow: var(--shadow); opacity: 0; pointer-events: none; transition: opacity .2s; }
+#toTop.show { opacity: 1; pointer-events: auto; }
+html.big-sb #toTop { right: 40px; }
+.gloss td:first-child { white-space: nowrap; }
 @media (max-width: 1250px) { .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 /* アイコン（ゲームのドット絵なので、ぼかさずに拡大する） */
 .icon {
@@ -211,8 +232,10 @@ mark { background: color-mix(in srgb, var(--accent) 28%, transparent); color: in
   <span class="brand">能力mod 教科書</span>
   <button id="tocToggle" aria-label="目次">目次</button>
   <input id="q" type="search" placeholder="能力・技・効果を検索（例: 麻痺、テレポート）" aria-label="検索">
+  <span id="hits" aria-live="polite"></span>
   <button id="theme" aria-label="テーマ切り替え">◐</button>
 </div>
+<button id="toTop" aria-label="ページの先頭へ">↑</button>
 
 <div class="layout">
   <nav class="toc" id="toc"></nav>
@@ -239,11 +262,14 @@ mark { background: color-mix(in srgb, var(--accent) 28%, transparent); color: in
       <div class="panel">
         <h3>この本の読み方</h3>
         <ul>
+          <li>どの能力も、<b>概要</b> → <b>パッシブスキル</b> → <b>スキル</b> → <b>画面の表示</b> → <b>技スロット</b> の順に並べている（その能力にないものは出ない）。</li>
           <li><span class="kind" style="--k:var(--passive)">パッシブスキル</span> いつも効いている力。番号はゲーム内の表示と同じ（パッシブスキル1、2…）。</li>
-          <li><span class="kind" style="--k:var(--active)">スキル</span> 自分で使う技。<b>使い方</b>（キー・条件）と<b>クールダウン</b>を書いている。</li>
-          <li><span class="kind" style="--k:var(--info)">表示</span> 画面に出る表示や、技スロットの使い方。</li>
+          <li><span class="kind" style="--k:var(--active)">スキル</span> 自分で使う技。<b>使い方</b>（キー・条件）と<b>クールダウン</b>を書いている。条件・制約・使える回数の制限などは、その下の箇条書きにある（クールダウンの欄がない技でも、箇条書きに使えなくなる条件が書いてあることがある）。</li>
+          <li><span class="kind" style="--k:var(--info)">表示</span> 画面に出る表示。</li>
           <li><span class="kind" style="--k:var(--slot)">技スロット</span> 各能力の最後に、技スロットに入れられる技の一覧（押す・入切・長押し・常時…）。</li>
-          <li>上の検索欄で、能力の名前・技の名前・効果の言葉（「麻痺」「ノックアップ」など）を探せる。</li>
+          <li>数値の単位: 時間は<b>秒</b>（「20 tick = 1秒」）、距離は<b>ブロック</b>（1ブロック ≒ 1メートル）、HPは<b>ハート</b>で書くこともある（1ハート = HP 2）。</li>
+          <li>上の検索欄で、能力の名前・技の名前・効果の言葉（「麻痺」「ノックアップ」など）を探せる（<kbd>/</kbd> で検索欄へ、<kbd>Esc</kbd> で消す）。左の目次（スマホは「目次」ボタン）から、系統を開いて能力へ直接飛べる。</li>
+          <li>分からない言葉は、最後の<a href="#ch9">用語集</a>へ。</li>
         </ul>
       </div>
     </section>
@@ -257,9 +283,10 @@ mark { background: color-mix(in srgb, var(--accent) 28%, transparent); color: in
           <tr><th>コマンド</th><th>できること</th></tr>
           <tr><td><code>/nouryoku</code></td><td>能力の選択画面を開く。</td></tr>
           <tr><td><code>/nouryoku 疾走</code> など</td><td>能力を直接変える（日本語の名前でも、<code>sprint</code> のような英語のIDでも）。選択画面では選べないMobの能力（<code>/nouryoku ゾンビ</code>）もコマンドなら選べる。</td></tr>
-          <tr><td><code>/nouryoku クールダウン 入</code>・<code>切</code></td><td>すべての能力のクールダウンを入・切する（<code>on</code>・<code>off</code> でもよい）。切にすると、すべての技をクールダウンなしで使える。</td></tr>
-          <tr><td><code>/nouryoku 変化間隔 …</code></td><td>能力が「変化」のとき、次の能力に変わるまでの間隔（30秒～10分）を決める。</td></tr>
-          <tr><td><code>/book</code></td><td>律約の契約書を手に入れる。</td></tr>
+          <tr><td><code>/nouryoku クールダウン 入</code>・<code>切</code></td><td>すべての能力のクールダウンを入・切する（<code>on</code>・<code>off</code> でもよい）。切にすると、すべての技をクールダウンなしで使える。<code>/nouryoku クールダウン</code> だけなら、今の状態を表示する。</td></tr>
+          <tr><td><code>/nouryoku 変化間隔 …</code></td><td>能力が「変化」のとき、次の能力に変わるまでの間隔（30秒・1分・3分・5分・10分）を決める。変化でないときは使えない。</td></tr>
+          <tr><td><code>/book</code></td><td>律約の契約書を手に入れる（インベントリがいっぱいなら失敗）。</td></tr>
+          <tr><td><code>/weather 天気</code> <span class="badge">OP</span></td><td>天候の能力の天気（落雷など）にする。日本語の名前でも英語でもよく、後ろに時間も付けられる。OP（ゲームマスター）権限が必要。ふつうの <code>/weather clear</code> などで元に戻る。</td></tr>
         </table></div>
       </div>
       <div class="panel">
@@ -317,15 +344,16 @@ mark { background: color-mix(in srgb, var(--accent) 28%, transparent); color: in
         <ul>
           <li>雷系の攻撃（本物の雷・天候のサンダー・神の裁き・雷のウェザーボールなど）を受けると、1レベル上がる（4～7秒。最大レベル5）。</li>
           <li>移動速度・攻撃速度が、1レベルごとに10%下がる。</li>
-          <li>1秒ごとに、確率で体が止まる（レベルが高いほど、止まりやすく・長く止まる）。止まっている間は動けず、攻撃もできない。</li>
+          <li>1秒ごとに、確率で体が止まる（レベル1: 18%の確率で0.75秒 ～ レベル5: 50%の確率で1.75秒。1レベルごとに +8%・+0.25秒）。止まっている間は動けず、攻撃もできない。</li>
+          <li>雷系の攻撃を続けて受けても、レベルが上がるのは0.5秒に1回まで。</li>
         </ul>
       </div>
       <div class="panel">
         <h3>凍結</h3>
         <ul>
           <li>氷系の攻撃（フリーザー・雪／吹雪のウェザーボール・寒い所のウォーター・氷結領域）や、氷に閉じ込められたとき（確率の凍結・言霊の「凍れ」・天候の凍結）に、1レベル上がる（4～7秒。最大レベル5）。</li>
-          <li>移動速度が大きく下がる（レベル1: -35% ～ レベル5: -75%）。</li>
-          <li>攻撃速度・攻撃力が下がる（レベル1: -20% ～ レベル5: -40%）。</li>
+          <li>移動速度が大きく下がる（レベル1: -35% ～ レベル5: -75%。1レベルごとに -10%）。</li>
+          <li>攻撃速度・攻撃力が下がる（レベル1: -20% ～ レベル5: -40%。1レベルごとに -5%）。</li>
         </ul>
       </div>
       <div class="panel">
@@ -334,6 +362,7 @@ mark { background: color-mix(in srgb, var(--accent) 28%, transparent); color: in
           <li>ベッドで眠っているのと同じ状態になる（その場で横になり、動けない・何もできない。プレイヤーは画面が暗くなる）。</li>
           <li>自分で起きることはできない（ベッドから出るボタンは出ない）。</li>
           <li>ダメージを受けると、50%の確率で目が覚める（幻夢の夢喰のダメージでは覚めない）。幻夢の能力者は眠らない。</li>
+          <li>ベッド以外の場所で眠っている間は、当たり判定が横たわった体に合わせて大きくなる（攻撃を当てやすい）。</li>
         </ul>
       </div>
     </section>
@@ -352,16 +381,38 @@ mark { background: color-mix(in srgb, var(--accent) 28%, transparent); color: in
 
     <section class="chapter" id="ch9">
       <h2><small>付録</small>用語集</h2>
+      <p class="lead">この本と、ゲーム内の説明（Nキー）に出てくる言葉。五十音順ではなく、よく出る順。</p>
       <div class="panel">
-        <div class="tablewrap"><table>
+        <div class="tablewrap"><table class="gloss">
           <tr><th>言葉</th><th>意味</th></tr>
+          <tr><td><b>能力</b></td><td>プレイヤーが1人1つだけ持つ特別な力。<code>/nouryoku</code> で選ぶ。</td></tr>
+          <tr><td><b>系統</b></td><td>能力の分け方（戦闘系・防御系など）。第3章に一覧。</td></tr>
           <tr><td><b>敵</b></td><td>プレイヤーとMobの両方。説明で「敵」と書いてあれば、どちらにも効く。</td></tr>
+          <tr><td><b>Mob</b></td><td>プレイヤー以外の生き物（ゾンビ・村人・動物など）。</td></tr>
+          <tr><td><b>エンティティ</b></td><td>世界の中で動くもの全部（プレイヤー・Mob・矢・落ちているアイテム・トロッコなど）。</td></tr>
+          <tr><td><b>HP・ハート</b></td><td>体力のこと。画面のハート1つが HP 2。最大HPはハートの数の上限。</td></tr>
+          <tr><td><b>ブロック（距離）</b></td><td>距離の単位。ブロック1つ分の長さ（約1メートル）。「32ブロックまで」は、32ブロック先まで届くという意味。</td></tr>
+          <tr><td><b>tick</b></td><td>ゲームの時間の最小単位。20 tick = 1秒。この本では秒に直して書いている。</td></tr>
+          <tr><td><b>照準を合わせる・カーソルを合わせる</b></td><td>画面の真ん中の十字（照準）を、相手やブロックに重ねること。距離の上限があるものは、その中だけ。</td></tr>
+          <tr><td><b>見ている場所</b></td><td>照準の先にあるブロックや空中の点。</td></tr>
+          <tr><td><b>スニーク</b></td><td>しゃがむこと（初期設定は <kbd>Shift</kbd>）。スニークしながら使う技には「S」の印。</td></tr>
+          <tr><td><b>入・切</b></td><td>押すたびに効く（入）・効かない（切）が切り替わること。</td></tr>
+          <tr><td><b>長押し</b></td><td>決まった時間、キーを押し続けると発動する、または押している間だけ効く技。</td></tr>
+          <tr><td><b>ゲージ</b></td><td>時間でたまり、技を使うと減る量（跳躍ゲージ・無敵ゲージ・ラッキーゲージなど）。技スロットの下に細い線で出る。</td></tr>
+          <tr><td><b>チャージ</b></td><td>キーを押している・弓を引いている時間で、技が強く・大きくなること（メテオ・波動弾など）。</td></tr>
           <tr><td><b>ノックアップ</b></td><td>攻撃を当てた相手を、上へ打ち上げること。</td></tr>
           <tr><td><b>ストックスキル</b></td><td>何回分かためておける技（煙幕・フックショット・瞬身など）。使うたびに1回分減り、時間で1回分ずつたまる。</td></tr>
           <tr><td><b>技モード</b></td><td><kbd>G</kbd> で入る状態。技スロットが出て、マウスホイールで選び <kbd>R</kbd> で使う。</td></tr>
           <tr><td><b>技スロット</b></td><td>技を入れて使う枠。数・位置・大きさ・入れる技を <kbd>J</kbd> の設定で自由に決められる（能力ごとに覚えておく）。</td></tr>
           <tr><td><b>クールダウン</b></td><td>技を使ってから、もう一度使えるようになるまでの時間。スロットの周りの赤い線と、左下の秒数で分かる。</td></tr>
           <tr><td><b>常に発動</b></td><td>何もしなくても、いつも効いている力（パッシブスキル）。</td></tr>
+          <tr><td><b>パッシブスキル・スキル</b></td><td>パッシブスキルはいつも効いている力、スキルは自分で使う技。</td></tr>
+          <tr><td><b>状態異常</b></td><td>この mod が足したエフェクト（麻痺・凍結・眠り）。第6章。</td></tr>
+          <tr><td><b>能力耐性</b></td><td>無効の能力が持つ、いつも効いている守り。ほかの能力の影響を少し受けにくく（完全ではない）、状態異常（麻痺・凍結・眠り）がつかない。くわしくは「無効」の説明。</td></tr>
+          <tr><td><b>光って見える（発光）</b></td><td>壁の向こうでも、輪郭が光って見える状態（バニラの「発光」と同じ）。</td></tr>
+          <tr><td><b>移動速度 +30% など</b></td><td>ふだんの速さに対する増減。+30% なら1.3倍、-30% なら0.7倍。</td></tr>
+          <tr><td><b>防具を無視</b></td><td>相手の防具（防御力）でダメージが減らないこと。</td></tr>
+          <tr><td><b>OP</b></td><td>サーバーの管理者（オペレーター）。一部のコマンドはOPだけが使える。</td></tr>
         </table></div>
       </div>
     </section>
@@ -1058,7 +1109,7 @@ const G={};
                     info("左下に透明化までの時間とサイレントの状態。"));
             G.CLONE = guide("自分と同じ姿の分身をあやつる。",
                     active("分身", "技スロット", null,
-                            "カーソルを合わせた場所（32ブロックまで）に分身を出す（どこにも合わせていなければ自分の場所）。最大4体。体力は本体の1/4。HPが0になるか、1分たつと消える。",
+                            "カーソルを合わせた場所（32ブロックまで）に分身を出す（どこにも合わせていなければ自分の場所）。最大4体。最大HPは本体の1/4。HPが0になるか、1分たつと消える。",
                             "出したときに持っていたアイテムを、分身も持つ。",
                             "分身を倒した相手には、盲目・移動速度低下・採掘速度低下・弱体化を5秒与える。",
                             "自分と分身・分身どうしはぶつからず、押し合わない。自分や分身が撃った矢は、自分にも分身にも当たらない。"),
@@ -1840,10 +1891,10 @@ const G={};
                             "矢当て: 撃った矢が5秒間まっすぐ飛ぶ（狙撃のように。威力はそのまま）。",
                             "闇払い: 盲目・暗闇にならない。空間系の能力（領域の結界・斬撃空間、逆撫で空間、反転世界の重力、夢幻睡牢）が効かない。",
                             "矢避け: 矢などの飛び道具が当たらない（すり抜ける）。雷雲: 雷に打たれない。",
-                            "流血: 体力が少ないほど強くなる（最大で攻撃力+10・移動速度+50%・防御力+10）。"));
+                            "流血: HPが少ないほど強くなる（最大で攻撃力+10・移動速度+50%・防御力+10）。"));
             G.PHANTOM = guide("夢と眠りをあやつる。技は技スロット（または技スロットの設定で決めたキー）で使う。",
                     passive("夢見る体", "常に発動: 状態異常「眠り」が効かない。",
-                            "いつでも（昼でも、近くに敵がいても）ベッドで眠れる。眠る（約5秒）と、体力と満腹度が全回復する（昼なら、そこで起きる）。"),
+                            "いつでも（昼でも、近くに敵がいても）ベッドで眠れる。眠る（約5秒）と、HPと満腹度が全回復する（昼なら、そこで起きる）。"),
                     active("夢葬", "技スロット（待っている間にもう一度でやめる）", "眠らせたら20秒（目が合わなかったら5秒）",
                             "10秒の間、カーソルを合わせた相手（32ブロックまで）がこちらを見て目が合ったら、その相手を8秒眠らせる。"),
                     active("月詠", "技スロット", "180秒",
@@ -1855,7 +1906,7 @@ const G={};
                     active("夢幻睡牢", "技スロット", "120秒",
                             "カーソルを合わせた相手（32ブロックまで）を、ユメミワールドへ30秒閉じ込める。30秒たつと元の場所へ戻る（死んだら戻らない）。",
                             "ユメミワールド: いつも夜の空島の世界（海はなく、ディープダークなどいろいろなバイオームの島がある）。",
-                            "強くなったMob（体力2倍・攻撃力1.5倍・速さ1.2倍・防御力+4）が絶えず湧き、エンダードラゴン・シュルカー・ウィザー・ウォーデン・ラヴェジャー・イリュージョナーなど、ふだん湧かないMobも出る。"));
+                            "強くなったMob（最大HP2倍・攻撃力1.5倍・速さ1.2倍・防御力+4）が絶えず湧き、エンダードラゴン・シュルカー・ウィザー・ウォーデン・ラヴェジャー・イリュージョナーなど、ふだん湧かないMobも出る。"));
             G.INFILTRATION = guide("どこへでも忍び込む。技は技スロット（または技スロットの設定で決めたキー）で使う。",
                     active("潜入", "技スロット（もう一度で解除）", "解除してから3秒",
                             "潜入モードの入・切。潜入モードの間は、ブロックの中を水のように泳いで進める（当たり判定がなく、ブロックの中では重力もない）。",
@@ -1874,7 +1925,7 @@ const G={};
                     passive("変身リスト", "常に発動: 倒した敵（Mob）の種類が、変身リストに入る（死んでも消えない）。"),
                     active("変身", "技スロット（画面が開く）", "なし",
                             "変身リストから姿を選ぶと、その姿になる（ほかの人からもその姿に見える）。「人に戻る」で元に戻る。",
-                            "体の大きさ・最大体力・攻撃力・防御力・移動速度が、その姿のMobと同じくらいになる。",
+                            "体の大きさ・最大HP・攻撃力・防御力・移動速度が、その姿のMobと同じくらいになる。",
                             "同じ種類のMobには狙われない。死ぬと人に戻る。"),
                     active("変身解除", "技スロット", "なし",
                             "変身をやめて、すぐに人の姿に戻る（変身の画面を開かなくてよい）。変身していないときは何も起きない。"),
@@ -1886,7 +1937,7 @@ const G={};
                             "ウサギ・ヤギ・カエル・スライム・ウマなどは跳躍力アップ。ニワトリはゆっくり落ちる。ネコ・ヤマネコは落下ダメージなし。",
                             "エンダーマン・ブレイズ・スノーゴーレム・ストライダーは、水・雨でダメージ。ストライダーは溶岩の上を歩ける。",
                             "アイアンゴーレム・ラヴェジャー・ウォーデンはノックバックしない。"),
-                    active("特技", "技スロット", "姿による（2〜20秒）",
+                    active("特技", "技スロット", "姿による（2～20秒）",
                             "クリーパー: 爆発（自分は傷つかない）。エンダーマン: 見ている場所へテレポート。ブレイズ: 火の玉3発。",
                             "ガスト: 爆発する火の玉。ウィザー: ウィザーの頭。エンダードラゴン: ドラゴンブレスの火の玉。ブリーズ: ウィンドチャージ。",
                             "エヴォーカー: 牙の列。ウォーデン: ソニックブーム（10ダメージ）。シュルカー: 見ている相手へシュルカーの弾。",
@@ -2057,34 +2108,43 @@ const G={};
     return list.find(s => s[2] === name) || list.find(s => s[2].length >= 2 && name.includes(s[2]));
   }
 
+  function renderSkill(a, s, label) {
+    const slot = s.kind === 'INFO' ? null : slotFor(a.en, s.name);
+    let h = '<div class="skill"><div class="sk-head">' + (slot ? skillIcon(slot) : '') + '<span class="kind" style="--k:' + KIND_COLOR[s.kind] + '">' + label + '</span>'
+      + (s.kind === 'INFO' ? '' : '<span class="sk-name">' + esc(s.name) + '</span>') + '</div>';
+    if (s.kind === 'ACTIVE') {
+      h += '<div class="sk-meta">';
+      if (s.trigger) h += '<span>使い方: <b>' + esc(s.trigger) + '</b></span>';
+      if (s.cooldown) h += '<span>クールダウン: <b>' + esc(s.cooldown) + '</b></span>';
+      h += '</div>';
+    }
+    if (s.effects.length) h += '<ul>' + s.effects.map(e => '<li>' + esc(e) + '</li>').join('') + '</ul>';
+    return h + '</div>';
+  }
+
+  // 1つの能力: 概要 → パッシブスキル → スキル → 画面の表示 → 技スロット（どの能力も同じ順）
   function renderAbility(a, c) {
     const g = finalGuide(a.en);
-    const count = { PASSIVE: 0, ACTIVE: 0 };
+    const skills = g ? g.skills : [];
+    const of = kind => skills.filter(s => s.kind === kind);
+    const passives = of('PASSIVE'), actives = of('ACTIVE'), infos = of('INFO');
+    const slots = slotsOf(a.en);
+    const counts = [passives.length && 'パッシブスキル' + passives.length, actives.length && 'スキル' + actives.length, slots.length && '技スロット' + slots.length].filter(Boolean).join('・');
     let h = '<article class="ability" id="ab-' + a.id + '" style="--c:var(--c-' + c + ')"><div class="ab-head"><div class="titlerow">' + abilityIcon(a) + '<div class="row">'
-      + '<h4>' + esc(a.name) + '</h4><span class="tag">' + esc(a.cat) + '</span><span class="meta">ID: ' + esc(a.id) + '</span></div></div>';
-    if (g && g.summary) h += '<p class="summary">' + esc(g.summary) + '</p>';
-    if (a.desc) h += '<p class="desc">' + esc(a.desc) + '</p>';
-    h += '</div><div class="ab-body">';
+      + '<h4>' + esc(a.name) + '</h4><a class="anchor" href="#ab-' + a.id + '" title="この能力へのリンク" aria-label="' + esc(a.name) + 'へのリンク">#</a>'
+      + '<span class="tag">' + esc(a.cat) + '</span><span class="meta">ID: ' + esc(a.id) + '</span>' + (counts ? '<span class="counts">' + counts + '</span>' : '') + '</div></div>';
+    h += '</div><div class="ab-body"><div class="ab-sec"><h5>概要</h5>';
+    if (g && g.summary) h += '<p class="summary" style="margin:4px 0">' + esc(g.summary) + '</p>';
+    if (a.desc) h += '<p class="desc" style="color:var(--muted);margin:0">' + esc(a.desc) + '</p>';
     if (g && g.intro) {
       h += '<div class="intro"><p>' + esc(g.intro) + '</p>';
       if (g.specs && g.specs.length) h += '<b>基本ステータス・仕様</b><ul>' + g.specs.map(s => '<li>' + esc(s) + '</li>').join('') + '</ul>';
       h += '</div>';
     }
-    if (g) for (const s of g.skills) {
-      const label = s.kind === 'INFO' ? '表示' : KIND_LABEL[s.kind] + (++count[s.kind]);
-      const slot = s.kind === 'INFO' ? null : slotFor(a.en, s.name);
-      h += '<div class="skill"><div class="sk-head">' + (slot ? skillIcon(slot) : '') + '<span class="kind" style="--k:' + KIND_COLOR[s.kind] + '">' + label + '</span>'
-        + '<span class="sk-name">' + esc(s.name) + '</span></div>';
-      if (s.trigger || s.cooldown) {
-        h += '<div class="sk-meta">';
-        if (s.trigger) h += '<span>使い方: <b>' + esc(s.trigger) + '</b></span>';
-        if (s.cooldown) h += '<span>クールダウン: <b>' + esc(s.cooldown) + '</b></span>';
-        h += '</div>';
-      }
-      if (s.effects.length) h += '<ul>' + s.effects.map(e => '<li>' + esc(e) + '</li>').join('') + '</ul>';
-      h += '</div>';
-    }
-    const slots = slotsOf(a.en);
+    h += '</div>';
+    if (passives.length) h += '<div class="ab-sec"><h5>パッシブスキル（いつも効く）</h5>' + passives.map((s, i) => renderSkill(a, s, 'パッシブスキル' + (i + 1))).join('') + '</div>';
+    if (actives.length) h += '<div class="ab-sec"><h5>スキル（自分で使う）</h5>' + actives.map((s, i) => renderSkill(a, s, 'スキル' + (i + 1))).join('') + '</div>';
+    if (infos.length) h += '<div class="ab-sec"><h5>画面の表示</h5>' + infos.map(s => renderSkill(a, s, '表示')).join('') + '</div>';
     if (slots.length) {
       h += '<details class="slots" open><summary>技スロットに入れられる技（' + slots.length + '）</summary><div class="tablewrap"><table>'
         + '<tr><th>技</th><th>種類</th><th>はたらき</th></tr>'
@@ -2110,7 +2170,9 @@ const G={};
       + list.map(a => '<a class="chip" href="#ab-' + a.id + '">' + abilityIcon(a, 'sm') + esc(a.name) + '</a>').join('') + '</div></div>';
     dict += '<div class="catgroup" data-cat="' + cat + '"><div class="cathead" id="cat-' + c + '" style="--c:var(--c-' + c + ')"><h3>' + cat + '</h3><span>' + note + '・' + list.length + '能力</span></div>'
       + list.map(a => renderAbility(a, c)).join('') + '</div>';
-    toc += '<a class="sub" href="#cat-' + c + '"><span class="dot" style="background:var(--c-' + c + ')"></span>' + cat + '</a>';
+    toc += '<details data-cat="' + c + '"><summary data-target="cat-' + c + '"><span class="dot" style="background:var(--c-' + c + ')"></span>' + cat + '（' + list.length + '）</summary>'
+      + '<a class="sub" href="#cat-' + c + '">' + cat + 'の一覧</a>'
+      + list.map(a => '<a class="ab" href="#ab-' + a.id + '">' + esc(a.name) + '</a>').join('') + '</details>';
   }
   toc += '<a class="ch" href="#ch5">第5章 Mobの能力</a><a class="ch" href="#ch6">第6章 状態異常</a><a class="ch" href="#ch7">第7章 捕食のMobの力</a><a class="ch" href="#ch8">第8章 未開発の能力</a><a class="ch" href="#ch9">付録 用語集</a>';
   el('toc').innerHTML = toc;
@@ -2151,8 +2213,45 @@ const G={};
     el('ch5').classList.toggle('hidden', !!q && !el('ch5').querySelector('article:not(.hidden)'));
     document.querySelector('.hero').classList.toggle('hidden', !!q);
     el('empty').style.display = shown ? 'none' : 'block';
+    el('hits').textContent = q ? shown + '件' : '';
     if (q) el('ch4').scrollIntoView({ block: 'start' });
   }
+  // 「/」で検索欄へ、Esc で検索を消す
+  document.addEventListener('keydown', e => {
+    if (e.key === '/' && document.activeElement !== el('q') && !e.ctrlKey && !e.metaKey) { e.preventDefault(); el('q').focus(); }
+    else if (e.key === 'Escape' && el('q').value) { el('q').value = ''; search(); }
+  });
+
+  // 目次: 今読んでいる系統を開き、今の能力・章を強調する
+  const tocLinks = new Map([...el('toc').querySelectorAll('a[href^="#"]')].map(a => [a.getAttribute('href').slice(1), a]));
+  const watched = [...document.querySelectorAll('section.chapter, .cathead, article.ability')].filter(x => tocLinks.has(x.id) || x.classList.contains('cathead'));
+  let current = null;
+  function markHere() {
+    let best = null;
+    for (const x of watched) { if (x.offsetParent === null) continue; if (x.getBoundingClientRect().top <= 110) best = x; else break; }
+    if (best === current) return;
+    current = best;
+    for (const a of el('toc').querySelectorAll('.here')) a.classList.remove('here');
+    if (!best) return;
+    const link = tocLinks.get(best.id);
+    const group = best.closest('.catgroup') || (best.classList.contains('cathead') ? best.parentElement : null);
+    if (group) {
+      const c = group.querySelector('.cathead').id.slice(4);
+      const det = el('toc').querySelector('details[data-cat="' + c + '"]');
+      if (det) { det.open = true; if (!link || best.classList.contains('cathead')) det.querySelector('summary').classList.add('here'); }
+    }
+    if (link) {
+      link.classList.add('here');
+      const toc = el('toc'), r = link.getBoundingClientRect(), tr = toc.getBoundingClientRect();
+      if (r.top < tr.top || r.bottom > tr.bottom) toc.scrollTop += r.top - tr.top - tr.height / 3;
+    }
+  }
+  let ticking = false;
+  addEventListener('scroll', () => {
+    if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; markHere(); el('toTop').classList.toggle('show', scrollY > 800); }); }
+  }, { passive: true });
+  markHere();
+  el('toTop').addEventListener('click', () => scrollTo({ top: 0 }));
   function highlight(root, q) {
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
     const nodes = []; let n;
