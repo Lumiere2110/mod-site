@@ -241,7 +241,7 @@ html.big-sb #toTop { right: 40px; }
   <nav class="toc" id="toc"></nav>
   <main id="main">
     <header class="hero">
-      <div class="kicker">NOURYOKU MOD・v2.9.17</div>
+      <div class="kicker">NOURYOKU MOD・v2.9.18</div>
       <h1>能力mod 教科書</h1>
       <p>Minecraft（NeoForge）用の「能力」mod で作ったものを、ゲーム内の説明画面（Nキー）と同じ内容から、ひとつ残らず細かくまとめた本です。プレイヤーは1人1つの能力を持ち、それぞれの能力には、いつも効いている力（パッシブスキル）と、自分で使う技（スキル）があります。</p>
       <div class="stats" id="stats"></div>
@@ -527,9 +527,10 @@ const ICONS={
 "weather/lightning":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAL+SURBVDhPXZLPaxxlHMY/7zs/dt7J/kh2k+AmLSilSdPBFqmBQkVELILoRe/ec8jNv8GDJxE9FQSPGvDHQVoUQQXFQ01UGtTENM2SbTZNtjszOxN3MvPO6yExoF94js/3eeDziCAIzPz8PP+eEII8z4njIbK8z7kZm7Is2d/LKN0FjDE4joPjOGxubiKWl5fN0tLS2QOA4XDIb7+ucfXi11yd20CWkvc+8Hly8S08z0NKieM4rKysII0x/zFz2iLu3+PpQAA5G79ktC68ie/7GGMoigKtNbZtI/9vBojjmFG2jlU+QJQWP/48jVebQGuN53lwGuJ5HlIIwfr6Op1Oh8FgwPb2Nmtrd3ntpRrovymOHDYez9NsNgGIogjXdfE8jyiKkL1ej+npacqypNvtYts2nfs/sHDJQgrNd9+HuKrgqy8/5NNPPsJ1XbJsRJIktFot7Gq1ShzHOI7DxMQEOzs7XL82whR7CCG5+WqVm9yl+xfcXn0drTWWZVGvN04aFEVxhu74+Jher8vuwyHv3xK8e0vw55Yge1zyxbdXaD91DaUU9XqdUZahtUZKKbEsCykljUaDGzeeZ/G5t7m8+A7dwYuYwuLjz3zOX34DpXyk5SAtC8uSCCGQlUoFpRSNRoMwDCmK4lSaieo2apTS5wWUr8AYlFdhMBiQDIcopZCWZRGGIXmeU6/XSZKEOI4JwwEvXw/5ZvUK5y48A0KgdcGjR/s4to1SioODA+Th4SG1Wo00Ten3+9RqNSZbLe7c/pwk1KiZV5iamubo6Ig8zxkfH8cYQ5IktNttZLPZJE1TpJQopUjTlDCKCC4KftpcxKvWSdKUsbExXNcljmO01iiliKIIezgcUqlUyPOczu4u937/g72HPfY7qzTbhvUHdzClwfc9goV5Ls3NoYuCLMtwHOcEY1EUSCmZarU4PzOL7ysmZ5/FcRzy42PyPGN25gmmJicptcYYgxDiREEQmCAIKMsSIcTZzsuyxBiDbdsYoNT6BJuUZ4FbW1v8A9LEYaqVeTUcAAAAAElFTkSuQmCC",
 "weather/rain":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAKbSURBVDhPXZPbTlNREIa/WS1tod0tJ6OFEAVB0XhoGkAQL4wv4LvolcYLX8MYvfINFC+MMdEbjAeqoggoCLRqoSonsYe99xov9i4xzs1amZl//bP+/CP50XHNjYyh1gIgAqhF1SIIoCigGtQEE+RUmZ97j1y9flOvXLvB/7Gzt8ezwkdcVznQ3c7k6SEkoAAUgHt3b2FEgvS/Ua3Xuf/qM5nDw/SfzlHx47xeXMEK++DmzagGowN4no9rlblvW2SPDOK0xgHhcN8hChWXO1PT7FSr+/0CGM9zQaBYXufB8w8sb7skO7rYcf19nt9Vn6G+Xk7k8tx+VOBpYR4EBMEYYL3yi6m3RdI9fTQUap7Sm0lgw3HbYhHa21pIxYTzY3nKfhuLKyUAjG8tX0ob9A8eozOdouELViFiBFFQVYwRGqooQmssQiLdzkJxA6s+BuDggQzL339Q/u2y9LPG8laNPw0fKwZfhKrr86lSY2WzTmmrztefO2S7HACiYgwDfYc4trHIi1czRI1g1bLW0UNLrAVFsL5lr7xGS0RQVY5nHUZPnmVh+gnRQCbDpfwwAwfTJFsTZNIO80tF1Lqh1jAwkifjJNnc3SOTSqJGQ6SGLQKr69s8ni0Rj0Y4c7yfRCpJzUTInTyK46R4ObfMwxcLiAiqgiqBBk1ruCoogoaWfr9aYWZlO2RQfuzW8MN6ExcNDgWEC6f6aXgus4urdHWkiUajZB2hML9KtjvNxdwgDc9DsEjTSOFjACQScdJOkjelLQpLZS5PnODy5DDlzV2evisSj8dxkklUDVYFFcEEu9bcBwUFz/XoTAU2FqDuK5lUDJoflKZwioycG9fRiUlULYrBiMH1Gxg1iAHEYH0XQRBjQjrBGOHj7Dv+AjI6LGLZwh73AAAAAElFTkSuQmCC",
 "weather/sandstorm":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAK1SURBVDhPXZO7btxWEIa/c3jVilzSiGR5V3dZkJFAVRC4cOs0aePKL+Au75BXSpU+pYEUAQLERrQppGglS7skl3dyyXNScAPEmWrmxz8zwAw+cfnlmT45miAAIUAD67ajUwq5EZRSIBhqQKERCOYPMeKHd2/02zff8t/Is5SqKtFaf6YDaK0Rm0E//fwe+X8DgGZoFEIghGTj5+nOLuenzxm5W6DBdmzkxvtZaD1ssi0H193CMEyme8+Y7O7hj0ZcnJ1zfnrCyLWRSmmaqqIuc8piRbducW2H8XiMUh22ZTGd7BMGAWVVAJq6yVGqRgqBLKuSKI5JkhV11RItH0lWEXmW0/WKssyxTQPTtJCGSdNWpFnC3/N7yrJE2rbF7s4OYfgEz/MxpEFT5rim5OjgkIvzF7i2TZ5G1FVBXXWY5gihJX2vkaZhUBQFbVsTBj6XX13yzdcvCcOApswpi4JklaE0aDqE7DENge95GIZEhuOQ5yenOJbJ/e0tcRwRxQlN0w/v0grbFjw8PPLpfs787oa7+Q3SUNiOg9RaU+Qp+/uHHBwcE4wDwiDA831sx+X6+orff/uVJPqEPw7ZmxyyN9nHdR0sy0IqpXCcLbp1j+O41E1DXdc0dc3s6iPrtuOL3WccHB8TBCEjdxvXGaG1pFuvkYYhcVwH1fUIoVG9Ik0zlstHPM9j2xsj5HCwNM2YXf3Jhw9/cHNzS57nyKqqWC4eKKuM2ewjaRrhjz0mkym+v42UHUHgU1UVi8WCtm3IsoQ4XpAkMcbRdPzjyF6zWkV0fUeRZ2R5Tt3WWJZNu+6Y397R1A2rdEWaJlR1Sdd1/HW9RHz/3Uv9+tUFUg0MKASmaWxAGr7Q9/3Aw79QIEDAL+9niBdnUz19+gTQCCkGDpQGAWgBDLnekCilRGrQQnD3mPAPRLBiGKLRlWcAAAAASUVORK5CYII=",
+"weather/scorched":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAABjSURBVDhPY2AY9OB/lMh/dDGSAEUGgDTDMLocUYAiA+Ca7wSQZwhFBqBohmFSDCHJgChJrv+UYLgB/3vkMCSRMS55FBdgU4Qshk0ewwswRSAaXQM6H6sBuBTiksNqACGMbAgA+ITwARpy/1UAAAAASUVORK5CYII=",
 "weather/snow":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAK+SURBVDhPVZO9b5t1EMc/dz/78Tt1QwiEOEgluDKqExyX8NKh7cLADBtSdxYW1AXxn7DACDMLCCHeqgxISKGVU6VpZdK8y2lsN+GxYz93DA4VfKWb7r6n70mfk3pj2Wv1RUQEdwAIKuAAjoji5oDD+UxQcHM27q8jn3z2uX/86e2J81xBAu39Y1bXdxiOjWLK+fDGMiKOigCQuPPNl1+gZvY/M0D/dMCvm12uLi9x850ml2pX+Ha1dZ5SMAMVwcxRYbLxv9rrx1xZmCMKk950KaJvga++X2PnqIeq4JMb0WQ4JAoR3d6Ar39s8bAb0NwUTwYjcMfcORkaL8/Ps9So88Ofj1lttVFRRAQVVfpPY+6s77H4Rp0onSKdCrz6wgVMFFTJRikqUwWKuTTNpRq7fwc2tjo4jvrY2WjvMDU3TyGTxnCGY8N9EtLdcYfx2BEgF6WpVF5i6+AJOKgGYeb5MpvbB+z2Y/46HrDZiXHnWZk7nXjEZueEvacDHuweMV0uAJBKLGH+xYs0+jG//L6GaoCUMjp7jXIph2D0T2O2t7aRswGJG5crF2lUF7j7k5FSVYIqV6tzNKsVTuMzUOG3u222D86wxJguZbh1bYFiMUM8HFPIpMGdoCkUBDNDVHl02OPnP+6TTQXeX6ny0fXXuV6b5Wb9FUqFDHuHPe6sPSSxCajujlqSIKqMLWFre5+RO4fdLoaDQHu/g8sEnGw2YqZcQM4ZAEdDCLgZqaC8vbhArTLD7FSZo+4JneNTbjSrlPI52ntHlHJpGpfnCUEQEUR0grKq4gb5KFC7NMtgPObeox0ePD4gHow46p3w3WqLeGzPouNglqCqik1+DRBcIBtFPJfPE4JTzGfJZjJ88N4KQRQVwRFwIYSANN98y1fevQYCjqAIlhiD0QhzI5/NIP8+jiqCgDvuRuveGv8AWDpMo3G/HYIAAAAASUVORK5CYII=",
 "weather/thunder":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAALGSURBVDhPZZPfa9tlFMY/5zRLmrRrS4wtbpK6pe1CXHEkxchER28FL/VC0IFXXngh/gdeeuuNPyaighuyIbtW/IFYOuqsLciaZlmnS9ssbaa15Mc3X/N9jxffNDI88PLAC89z3vc5z5Hc/FM2O5cFVTDDzJAjFBkgZtCHo6qUS8jrb7xpL7/y2n+3AAbtVpPvvvmaVrNJ4ekimTNzYIqYgSgAV698iga94GEy4Hkdvrx8mZHjY6RPnebG8hKrKyvhywQQFx4DFZUBsdfr8Y/vU9q4xePpaYYTCUyUzEyW9bU1Pnr/Pbx266FmqhIK1Ha2uXblC9ZWV/G7PdptD0wxB812mxPpaU7P5fj4ww+4ubwEhN6oqlLbqXL92lUmkil6AfR6jlQqNTAwPhxnbHScRHyE+XMLlDYrlDdKoYBzAVuVMuknMkxMPIJzDjBUdeC4quJcgIoQi0VJjI6wVblN4AIUYHLqMarbVQ4O/+b+Xp1afQ/P9zmyp9VqUd3eod7YZ7/RYHe3xuTUFCJCBCCbm2d/r8EP338LKCYwNpEkEokCjsAZf9V3iUQigJFfKLBQLLJ1p0xERHDmePa5C+SLzxAfjuN3PX5b/4XdexWy0+t49fuMv/AO05mZMEwIRgAiqPUTJipsbv/JjzdvEY3GKBTPk50xXn2xw8adYX79+Sfu3q3gzPoTCJOrIoqgGMK9nQaHHR/P71L943e8w01WVg54920IHiwRTyToeF3ojx4DRUBMEDMW8xku5Ge5sVam55SRkxf57PqjXPoqytnFt/BdhOX1zZDcLzUzTAwMxkdH6bQ6+MOT1B40iceOkU516SZfYjaXo9Y4YOhY/P8CCMiQ4gSSyXFi/gEzp07w+SeX8I4vcv75RUSFs7NpCmdOAiAIIoqcyxdsLvtkuMqE/zJAAL/bIhKNgYHoEABmbuDB7dIG/wLJlEGD/VzxlAAAAABJRU5ErkJggg=="};
-const WEATHER=[["clear","晴天"],["rain","降雨"],["thunder","雷雨"],["lightning","落雷"],["snow","降雪"],["fog","濃霧"],["sandstorm","砂嵐"],["heat","灼熱"],["blizzard","吹雪"],["gale","暴風"]];
+const WEATHER=[["clear","晴天"],["rain","降雨"],["thunder","雷雨"],["lightning","落雷"],["snow","降雪"],["fog","濃霧"],["sandstorm","砂嵐"],["heat","灼熱"],["blizzard","吹雪"],["gale","暴風"],["scorched","終わりの大地"]];
 const CATS=[["攻撃系","attack","ダメージを与える"],["防御・回復系","defense","ダメージを防ぐ・回復する"],["制圧系","control","相手の行動を止める・弱らせる"],["移動・潜入系","move","速く移動する・地形や視線を抜ける"],["索敵・情報系","search","見つける・調べる・見張る"],["生活・生産系","utility","採取・製作・取引など"],["身体強化・変身系","enhance","自分の能力や姿を変える"],["召喚・分身系","minion","分身や仲間を使う"],["世界・ルール干渉系","world","時間・法則・空間・能力そのものを変える"]];
 const ABILITIES=[
 ["SPRINT","sprint","疾走","走り続けるほど速くなる（減速でリセット）。最大まで加速してジャンプすると大ジャンプ（加速は半分に）。移動速度低下を受けない。","移動・潜入系"],
@@ -590,10 +591,10 @@ const ABILITIES=[
 ["SEAL","seal","封印","無双封印で、陰陽玉・色とりどりの光弾・お札を展開し、敵を追いかけて炸裂させる（自動で、またはもう一度使って一斉に）。抑制で、まわりのプレイヤーの能力を30秒使えなくする。見ている相手の能力も使えなくする（封眼）。","制圧系"],
 ["KAKURIYO","kakuriyo","幽世","独界で、自分だけの何もない世界（岩盤が1つだけ）へ行き来する。エアドアで、世界に干渉しない（されない）状態になる。幻歩で、目の前の壁を通り抜ける。","移動・潜入系"],
 ["PURGATORY","purgatory","煉獄","常に発動: 火のダメージを受けず、火・溶岩の中で回復する。溶岩の上を歩け、溶岩の中を速く泳げる（水・雨・雪玉に弱い）。炎の体で、まわりを燃やし明かりになる。炎上網・火柱・火銃・天照（消えない黒い炎）・鎮火。","攻撃系"],
+["INFECTION","infection","感染","常に発動: 自分に悪い効果（毒・弱体化・麻痺などの状態異常）が付いている間、まわりのMob・プレイヤーに高い確率で同じ効果をうつす（伝染）。","制圧系"],
 ["POWERLESS","powerless","無能","何の能力も持たない。常にふつうの状態（能力の効果も技もない）。","世界・ルール干渉系"],
 ["ZOMBIE","zombie","ゾンビ","アンデッドになる。移動速度が低いが、防御力が少し高い。毒にならない。","Mob"],
 ["SKELETON","skeleton","スケルトン","アンデッドになる。移動速度が少し高いが、防御力が少し低い。毒にならない。弓・クロスボウの耐久力が減らず、矢が1本あれば無限に撃てる。","Mob"],
-["INFECTION","infection","感染","","未開発"],
 ["PHANTOM","phantom","幻夢","常に発動: 眠りが効かない。いつでもベッドで眠れ、眠ると体力と満腹度が全回復する。夢葬（目が合った相手を眠らせる）・月詠（月の光が当たる敵を眠らせる）・夢喰（眠っている敵から奪う）・夢幻睡牢（相手をユメミワールドへ30秒閉じ込める）。","制圧系"],
 ["LIQUEFY","liquefy","液化","","未開発"],
 ["SUMMON","summon","召喚","生き物を呼び出して戦わせる。蜂の巣を投げて、まわりの敵を5分間攻撃し続けるハチを8匹呼び出す蜂の巣。","召喚・分身系"],
@@ -645,6 +646,7 @@ const SKILLS=[
 ["WEATHER","weather.sandwall","土流壁","PRESS",1,"","砂岩の壁を立てる（砂嵐の中か、まわりに砂があるときだけ）"],
 ["WEATHER","weather.kintoun","筋斗雲","TOGGLE",0,"","雲に乗って空を自由に飛ぶ（もう一度で降りる）"],
 ["WEATHER","weather.milky","ミルキーロード","PRESS",1,"","向いている方向に雲の道（長さ30・幅5ブロック。上・下を向くと斜めの道）を作る。乗れるのは自分だけ"],
+["WEATHER","weather.senbonzakura","千本桜","TOGGLE",0,"","暴風のときだけ: カーソルの場所の敵を桜の花びらで切り刻む（スニーク中は自分のまわり）。もう一度で止める"],
 ["APPRAISAL","appraisal.info","鑑定","PASSIVE",0,"","照準を合わせた相手の情報・一番近いMobの方向を見る"],
 ["TELEPORT","teleport.orange","オレンジのゲート","PRESS",0,"","見ている場所にオレンジのゲートを貼る（スニークしながらで消す）"],
 ["TELEPORT","teleport.dimension","ディメンションゲート","PRESS",0,"","画面で 現世・ネザー・エンド を選び、そのディメンションで最後にゲートから出た場所・ディメンションゲートを使った場所へ移る"],
@@ -768,7 +770,10 @@ const SKILLS=[
 ["PURGATORY","purgatory.gun","火銃","PRESS",0,"","向いている方向へ火の玉を12発連射する"],
 ["PURGATORY","purgatory.amaterasu","天照","HOLD",0,"","押している間（3秒まで）、見ている敵・場所に、消えない黒い炎をつけ続ける（ダメージが強い）"],
 ["PURGATORY","purgatory.extinguish","鎮火","PRESS",0,"","まわり（32ブロック）の天照の黒い炎を消す"],
+["PURGATORY","purgatory.end","終わりの大地","PRESS",0,"","まわり100ブロックを90秒、灼熱の天気「終わりの大地」にする（水・氷が蒸発し、何もかも燃え出す）"],
+["PURGATORY","purgatory.kasou","一刀火葬","PRESS",0,"","剣を持って、炎に包まれて3秒ためたあと、向いている方向へ斬りながら突進する"],
 ["PURGATORY","purgatory.body","炎の体","PASSIVE",0,"","攻撃してきた・攻撃した相手を50%で燃やす。触れた水を丸石に変える。体が明かりになる"],
+["INFECTION","infection.contagion","伝染","PASSIVE",0,"","自分に悪い効果が付いている間、まわりのMob・プレイヤーに高い確率で同じ効果をうつす"],
 ["SEAL","seal.musou","無双封印","PRESS",0,"","陰陽玉・光弾・お札を展開し、近くの敵へ自動で飛ばす（もう一度使うと残りを一斉に）。敵を追いかけて炸裂する"],
 ["SEAL","seal.seal","抑制","PRESS",0,"","まわり（16ブロック）にいるプレイヤーの能力を30秒使えなくする"],
 ["SEAL","seal.gaze","封眼","PASSIVE",0,"","見ている相手（プレイヤー）は、見られている間、能力（パッシブスキルも）を使えない"],
@@ -1647,6 +1652,7 @@ const G={};
             G.WEATHER = guide("天気を自在に操る。天気の力で、炎・水・氷・雷・風の術や、雲に乗る・雪で身を守る術を使う。",
                     active("ウェザーリポート", "技スロット" + "で天気を選ぶ画面を開き、天気を押す", "1分",
                             "晴天・降雨・雷雨・落雷・降雪・濃霧・砂嵐・灼熱・吹雪・暴風から1つを選んで呼び寄せる。呼び寄せた天気は5分続く。",
+                            "煉獄の終わりの大地が続いている間は使えない（天気を変えられない）。",
                             "ネザー・ジ・エンドでは使えない（天気を選んでも変わらない）。",
                             "晴天・降雨・雷雨・降雪はふつうの天気に変える（呼び寄せた降雪は、どのバイオームでも雪が降る）。",
                             "暴風を呼び寄せても、今の雨・雷雨はそのまま続く。",
@@ -1714,6 +1720,10 @@ const G={};
                             "落雷: まわり20ブロックの敵が光って見える。",
                             "濃霧: 回復量が1.5倍。敵（Mob）に見つかりにくくなり（見つかる距離が3割）、10ブロックより離れた敵は見失う。",
                             "暴風: 攻撃した敵へのノックバックが強くなり（1.8倍）、ノックアップ（打ち上げ）する。"),
+                    active("千本桜", "技スロット（もう一度で止める）", "止まってから60秒",
+                            "自分のいる所の天気が暴風のときだけ使える。最大30秒続く（暴風がやむと止まる）。",
+                            "カーソルを合わせた場所（32ブロックまで。敵に合わせればその敵）に桜の花びらが集まり、まわり（3ブロック）の敵を0.25秒ごとに1.5ダメージで切り刻む。",
+                            "スニークしている間は、花びらを自分のまわりに集めて、近く（5ブロック）の敵を切り刻む。"),
                     info("天気が変わると、画面の下に知らせが出る。ウェザーリポートの画面に、今の天気とクールダウン。"));
             G.ZOMBIE = guide("ゾンビの能力（Mobの能力。選択画面では選べず、コマンド・複製・変化で得る）。",
                     passive("アンデッド", "治癒のポーションでダメージを受け、負傷のポーションで回復する。",
@@ -1725,7 +1735,10 @@ const G={};
                     passive("スケルトンの体", "移動速度が少し高い（+12%）。防御力が少し低い（-2）。"),
                     passive("弓の名手", "弓・クロスボウを使っても耐久力が減らない。",
                             "矢が1本あれば、減らずに無限に撃てる（撃った矢は拾えない）。"));
-            G.INFECTION = G.LIQUEFY = G.INFINITY = G.SPIRAL = G.GAS = G.TRUMP = G.CLOWN = G.LIBRARY = G.MONSTER = G.CONFIRM = G.AWAKENING = G.SECRET = G.CRYSTAL = G.NATURE = G.ALCHEMY = G.FAITH = G.AREA = G.PARASITE = G.GAME = G.STRETCH = G.HAMMER = G.CAMOUFLAGE = G.DESTRUCTION = guide(
+            G.INFECTION = guide("自分にかかった状態異常を、まわりにうつす。",
+                    passive("伝染", "自分に悪い効果（毒・弱体化・移動速度低下・麻痺・凍結・眠りなど、状態異常）が付いている間、1秒ごとに、まわり（6ブロック）のMob・プレイヤーに70%の確率で同じ効果をうつす。",
+                            "うつした効果の長さとレベルは、自分に残っているものと同じ。相手がすでに同じ効果を持っていれば、その効果はうつさない。"));
+            G.LIQUEFY = G.INFINITY = G.SPIRAL = G.GAS = G.TRUMP = G.CLOWN = G.LIBRARY = G.MONSTER = G.CONFIRM = G.AWAKENING = G.SECRET = G.CRYSTAL = G.NATURE = G.ALCHEMY = G.FAITH = G.AREA = G.PARASITE = G.GAME = G.STRETCH = G.HAMMER = G.CAMOUFLAGE = G.DESTRUCTION = guide(
                     "（未開発）この能力はまだ作られていません。今後追加される予定です。");
             G.WEREWOLF = guide("人と獣のあいだに生きる。",
                     passive("人狼の体", "常に発動: 最大HP+10（5ハート）・攻撃力+3・防御力+4。"),
@@ -1908,7 +1921,18 @@ const G={};
                             "黒い炎は水でも消えず、時間がたっても消えない。ついた相手は1秒ごとに4ダメージ（防具・火への耐性を無視）を受け続ける（死ぬと消える）。",
                             "置いた黒い炎は、触れた生き物に燃え移る（自分には燃え移らない）。"),
                     active("鎮火", "技スロット", "3秒",
-                            "まわり（32ブロック）の、天照の黒い炎（生き物についたもの・置いたもの）をすべて消す。"));
+                            "まわり（32ブロック）の、天照の黒い炎（生き物についたもの・置いたもの）をすべて消す。"),
+                    active("終わりの大地", "技スロット", "終わってから300秒",
+                            "使った場所のまわり100ブロック（水平の距離）を、90秒間「終わりの大地」という天気にする（範囲は動かない）。",
+                            "範囲の水・氷・雪をすべて蒸発させる（続いている間に入ってきた水も、また蒸発する）。雨・雪も降らない。",
+                            "範囲の中では、火のダメージが1.5倍（燃えているときのダメージは2倍）、水・氷のダメージ（凍える・おぼれるなど）は半分になる。",
+                            "燃えるブロックが勝手に燃え出す。Mob・プレイヤーも1秒ごとに25%で勝手に燃え出す（燃える時間は4～9秒。自分は燃えない）。",
+                            "続いている間は、天気を変えられない（ウェザーリポート・/weather も効かない）。この天気は、天候のウェザーリポートでは選べない。"),
+                    active("一刀火葬", "技スロット（剣を手に持つ）", "突進が終わってから60秒",
+                            "炎に包まれて、3秒間その場から動けなくなる（向きは変えられる）。",
+                            "そのあと、向いている方向へ剣を振りながら一気に突進する（15ブロック。壁に当たるとそこで止まる）。",
+                            "突進で直接斬った敵には50ダメージ。8秒燃える。",
+                            "斬られなかった敵でも、通った道のまわり（4ブロック）にいれば、炎の爆風で10ダメージを受けて吹き飛び、5秒燃える。"));
             G.BLESSING = guide("あらゆる加護を受ける。技は技スロット（または技スロットの設定で決めたキー）で使う。",
                     active("加護", "技スロット（画面が開く）", "加護を選んでから600秒",
                             "受ける加護を1つ選ぶと、その加護を300秒受けられる（画面のボタンにカーソルを合わせると説明が出る）。"),
