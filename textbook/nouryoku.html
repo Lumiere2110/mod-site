@@ -241,7 +241,7 @@ html.big-sb #toTop { right: 40px; }
   <nav class="toc" id="toc"></nav>
   <main id="main">
     <header class="hero">
-      <div class="kicker">NOURYOKU MOD・v2.9.16</div>
+      <div class="kicker">NOURYOKU MOD・v2.9.17</div>
       <h1>能力mod 教科書</h1>
       <p>Minecraft（NeoForge）用の「能力」mod で作ったものを、ゲーム内の説明画面（Nキー）と同じ内容から、ひとつ残らず細かくまとめた本です。プレイヤーは1人1つの能力を持ち、それぞれの能力には、いつも効いている力（パッシブスキル）と、自分で使う技（スキル）があります。</p>
       <div class="stats" id="stats"></div>
@@ -517,6 +517,7 @@ const ICONS={
 "ability/weather":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAADNSURBVDhPvVK7DcMgFDyibEBpD0GfEWxRuqTMKBnCJSNEeIFM4CIjkNJtUpLC5gk/gxw3OQkJ3b17PwD+BalM4NxPyBlz3C6kMiFnFJzgQdNohVQmvO41AKDSHtNoyXdOg6UyYXB9SqFpsamKJXYarTilBDcDQOQq7VFpz+V5hJK5hKa90hjUwREMrqddUYKnfx86EbRNvv09pC9BSJPwhFKZ8HnUgd9Xr3DpupVR39zm80QjMkV2O4iV4z3VCSWBj8B1YBFybUeNcwDwBZ0biA0DsjtMAAAAAElFTkSuQmCC",
 "effect/frozen":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAGLSURBVGhDY5TQ9WAYyoAJXWCogVEPDDRgRM4DvjW1KJKDFWxuaYazh3wMjHpgoAFKHuCRUYazRXX14WxSwfymVHQhBgYGBobEutnoQkSD15cvwtlfntyFs4d8DIx6YKABTg/Yx0fAEbocvQAxbsDpgaECRj0w0ICoeoDUcv1YJ3b1VuXY1RNj/mg9MFjBkPcARXng7Gd0EQiIEkEXgYBlb9BFIMCYF10EAkbzwFAAQ94DROUBXCCnFHveIDUPTOnGXj8gg9E8MFjByPaAMS92hAtgqsSvnhhAkQcGAxj1wEADnPXAlvVT4GxkoM6OLkJdcPMnuggE+ATmwNmj9cBgAqMeGGgw6oGBBkPeAzjrgdH+AJ3AqAcGGox6YKDBqAcGGuCsB0J62uHsBGXK+q3kggV3EYOva0oq4ezRemAwgSHvAZx5gJj5AVxzZLRQP9oWGqxgyHsAJQ/8/voBRXKwAlZuATh7yMfAqAcGGqDkAWqBA6e3owsxMDAwMDiYeqILUQyGfAyMemCgAQDH2XbBcfBWIwAAAABJRU5ErkJggg==",
 "effect/paralysis":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAMxSURBVGhD7ZgxaBNRHMZfkgbNBVqjTc5BKxeom1sGQbdM4iCd61SSueKi0K6CLkXnSieLCpViimM2lwrJ4lhIsC7NiVWCsfZMg8MzX+9eLpe7e+/eayA/Mvzv/4bk+7/vu3uX2PXCHTLOxNnGuDERoJqYPQN37y04Fs8qH95vox77HZgIUI0jA9MXLqKem7uGOhD5vFEuldiuk0azub7+ku16sr//BXX75yFq8TtQLBbZ1gDVapVthUWwgHzeyBsG23XSaDYbjSbbDYtgAZLHLzgD1P1awrxyzuUnHvVyX/8UR7r/9qPHqD8+e4paRgbo+C8lP7MLhBBCvv+9IXz8IgVQ92sJMxU32TVCjnq53yc5se6nCBOgZPx+MzDMl0CI+72JNgOqxi9GgCr3UwQIUDh+vxnwQIj7Nxb3UC9tzjvW+kSVAbXj5xWg1v0ULgHKx8+VAT/uZ7tu1Or1ra13bHcA8RnwM/6RtFqtSmWH7QYhpAA/7me7A1iW9frNW8uy2IUghBQgZPyVyk6r1WK7ARmagefbr1DbWVte8X7rTcY6RqrCdglpd40D6yYuh1n/4YsnbIsQQsiDhfuoeTPg/dqVSriY6rg3Y1oFXPJbHwQWMPKtV4uzruiRqQPrVo9M0Ush1geBBXiP33UHTKtw3JvBpRDrg6EZGPkcsJPWtNXVFdcA+LT+SMQ/B+zol3VaMOOPzvpAkAD9vwB7ACK1PhAjIDubpYV9ByK1PggsYGNxDx80qYWSsU4y1qGddtdod09vVrV6vVav41IggQW4Qi2E8UuwPhAgIK1paU1DAORYHwgQwNyC5FgfBBawtDmPD+1Q/9AASLM+CCxgEHoLSiVMmdYHAgRQC52PH8q0PhAhQNcJIb9Orsq0PvB1FvL4bxSnIDuhDzwe3xXVWQi3ICDH+oBbQP8URJFmfcArAKcgijTrA18Z8KBcLuEFDda3v9euLbMJCUdkGehbSLL1AZcAnILkWx9wCcAtSL71AZ8AXZdz4PGAS0B2NqvK+oBLQCaTUWV9wCVg99OuKusDx3Og/eObY/GsMp05fXpy7cBZYCJANY4MjCNjvwMTAar5B/rMCGtPeV7PAAAAAElFTkSuQmCC",
+"effect/sealed":"data:image/png;base64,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",
 "effect/sleep":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAFOSURBVGhD7ZcxS4JRFIbVQbAlBxERDIfwX4SjuDnU6hJOQdDg6BgNzrlEv8DBoSH6Ff0FKWgIB1sKmlri8N0bR4582j0vvM/0ci7f8HLPw+Urto+7BWRK8QANFkhNMetA/2wUHHrlcX4nGf4GWCA1gQPV2pHkerMleR/MZtfxaCOng6Hk9epFMvwNsEBqcjnwdNuORxvpXSzjkZn3t1fJdMAT8AX27oC293wHfmGB1JgcsOy6hubAtvAd8Ap8gZ05sKtd16ADXoEvoDrwvDiRbCGPA+fjcTz6w83VpWQ64An4ArkcyLP3Glkf7qdTyXwHvAJfwIUDfAeQgS+gOsD/gX+CBVJjcuBh8i253OhIzmJxQHPJ8i0d8Ap8AZMDWSw+aFh2XYMOeAW+wNYOpIIOeAW+QODA1+dHcOiVysGhZPgbYIHUBA4gAn8DLJCaH0kXfKHYaTIfAAAAAElFTkSuQmCC",
 "weather/blizzard":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAALCSURBVDhPVZPLb8xxFMU/9/v7Tdupas0MalrVRT1qZtDSUAsRiZ1IPJYisfTYWPhHkLATISxEqBAJ0pBIPPoQ4p3oEG3pw0ynMx1tp7/v91rMeJ3lTe65J+eeI4nURm1PJAEBQNWBKiIgRnAKKAgKgIiAKgh8TqeREydP6dETJ/kXIjA42Merly8BIZVK0r19O1rm+IMrly5gjDH/T4GR0RGePH3O4oYo9ZEoz/oH+DQ0hFPQilIAVcVY6/5bBhgZ+UYkthREsNayYkWc69dvcOvmTUaHh9GKFEEwnldmnJgY4/Lli/T2PmBicpyZQgHEYTxDLjfNssZG8sVZzp0/Tzo9hCo4pxhQij8L9PT04Pk++WKBUmmeaDRS0aPULV5EXV0t4XANHVu6uH3nLrlcDhHBgFAszJDJZlERSvMB0/kizimoATVUhaoo5IsEQUA+nyc7NUU2m0EEfEGIx+MkEuvo63+BYFARYtEYVdUhEBAMY2PfsUGA8Ty6t3bRtrqNp48f4QuK8QwH9h9k29ZurA2wznL6zFmsK+ch3hjnyOFDqCi56QIrm5v4OTsLgK8IQWCxzhKNxjCeoX9gkGPHj9PS3Izvefh+iNdv37LgLE1NcRR4/+Hjbw/KDxlKp7l67Rrzc7MUZorMzZV48+49zwdf8GX4K6WFABdYxscm+TGZYVXLKhQqBAp+KERNdTULQcCunTvYvDFJW2srSxrqUQVrHYKABlgbEItFEMCoKsZA+5rV7Nu7BxG43/uQzFSeuoZ6Wle2kM1mAAiFfFLJVPliJZEGFKcO5yy1tYuIRiLs3rWTwFruPeglvnwZXZ0dbNqwnvXtawmHw3R2dFYyAkYq5bG2HE9VIVxTDepIJRN8HR0FhEh9A+GaMM45RPW3ecjmLV2aSG1AEUTK6lQVVVAUEcWIAaeoCCJ/y/fxwzt+AW+HOS8yL3ZUAAAAAElFTkSuQmCC",
 "weather/clear":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAJuSURBVDhPTZNLbIxRGIaf70y10+pViyolWlLRpAilLokVEYmNVKQrC5eF2FmQEHsSOwsbC90IC0tR94QISZEiEhEV2ro0OpPOdNq/05nzWpz5W+cszsnJd32+91hj+xbVtm3BDBBggAwzEEICZw4AyZfeDYDsj49YR+8FrTpyHpOQhMyBgQPWLvqKK0R8USdCOAlk+ODP73vXcPLFkjPIwFHESnt13QQr3TAGJORwgJnhMJzABM4ASQCUE3G84RbVZDGK5KYdka/GEEnLcaLmOlXKQMleiLJwhNYLSjIaLeFo421GxmvZ7R/jFpfTmB2ntjoiW76KyKox2bxXoFOCIowHM/tJpRxnuu7QszXN9q4RTnXcJDGd427qAN4sNscCq7hjgRVIMMv+5mdUNDaAHK4IlUsq2Lv0FRVMY/MzCIkdFka20Ya4svocffX9rKhLQ34cV4yCmaA5+ZPDNbe43HKWtrLP8yFciCd+0cKT0W4+T7bD7EyoyYRMYODnphnOtvL413ZShfqSu3AxxLQtZ8D38cbv5VNqPSrkkXlkHvIRH7LbeM0+BtRHmuaFCowSBQUOVUwxmOnhz1gC8nmYK/D3e8TH2c0kLQrpTJgFcrFGkUQZeU429ZOrbeXi2FWev13Di3etXJq4xliyk9NNN0gqAoWkAO5/USRU4FNmHU8n9zBi7TysOsZ938uwdfIys4PBzAYqyJdmFlp3KKYAM1QxMHeIohKAozKRJ6kI74P4HkUHyRIDBEM4LJQfvmKIG9/eTm7ivd+FKYgGPN78fEKZYcs6dqpmfXdQowV5xk2ZwggXViw5AzxT34b4B+SYITv+Xw8TAAAAAElFTkSuQmCC",
@@ -556,7 +557,7 @@ const ABILITIES=[
 ["GIANT","giant","巨体","キー長押しで高さ約12ブロックに巨大化。攻撃力・防御力・HP・ジャンプ力・採掘速度が大きく上がり、3ブロックの段差をそのまま越えられる。","身体強化・変身系"],
 ["SHRINK","shrink","縮身","攻撃したプレイヤー・Mobを1/4の大きさの小人にする（攻撃力・防御力・HP・採掘速度・ジャンプ力が下がる）。当てるたびに小人の時間が延びる。","制圧系"],
 ["EVIL_EYE","evil_eye","魔眼","照準を合わせた相手の動きを鈍らせる。見続けるほど強くなり（3段階）、弱体化・盲目・採掘速度低下・衰弱も加わる。目が合った相手を石にする石化の魔眼。目からビームを放つレーザー。見られている相手の画面には「見られている」と出る。","制圧系"],
-["REGEN","regen","再生","常に発動: 再生の効果。ダメージを与えると、その半分だけ回復する。見ている相手か自分を回復するヒーリング（満腹度も）と、中にいる者を回復し続ける回復エリア。","防御・回復系"],
+["REGEN","regen","治癒","常に発動: 再生の効果。ダメージを与えると、その半分だけ回復する。見ている相手か自分を回復するヒーリング（満腹度も）と、中にいる者を回復し続ける回復エリア。","防御・回復系"],
 ["REVERSE","reverse","反転","逆撫で空間に3秒いた相手を指定して、上下左右前後・見える向き・攻撃と被弾の向きを逆にする。逆様邪八宝塞で周りの敵味方の認識を逆転させ同士討ちさせる。重力を逆向きにして天井や空中をさかさまに歩く天歩（専用キーで切り替え）。","世界・ルール干渉系"],
 ["CHANGE","change","変化","30秒～10分ごと（自由に変えられる）に、ほかの能力をランダムに1つ得る。前の能力は失われる。今後増える能力（Mobの能力も）も対象。","世界・ルール干渉系"],
 ["GRAPPLE","grapple","鍵縄","見ているブロックにロープを飛ばして引っ張られる（5回分ためられる）。弓で撃ったロープでジップラインを張る登攀（150ブロック）。相手やアイテムを引き寄せる牽引、相手をつなぐ拘束。壁を5ブロック登れ、落下ダメージ -40%。","移動・潜入系"],
@@ -618,7 +619,12 @@ const ABILITIES=[
 ["ALCHEMY","alchemy","錬金","","未開発"],
 ["FAITH","faith","信仰","","未開発"],
 ["AREA","area","範囲","","未開発"],
-["PARASITE","parasite","寄生","","未開発"]];
+["PARASITE","parasite","寄生","","未開発"],
+["GAME","game","遊戯","","未開発"],
+["STRETCH","stretch","伸縮","","未開発"],
+["HAMMER","hammer","鉄槌","","未開発"],
+["CAMOUFLAGE","camouflage","迷彩","","未開発"],
+["DESTRUCTION","destruction","破壊","","未開発"]];
 const SKILLS=[
 ["SPRINT","sprint.accel","加速","PASSIVE",0,"","走り続けるほど速くなる（切にすると加速しない）"],
 ["SPRINT","sprint.bigjump","大ジャンプ","PASSIVE",0,"","加速100%でジャンプすると大ジャンプ"],
@@ -668,6 +674,7 @@ const SKILLS=[
 ["BOMB","bomb.flower","リトルフラワー","TOGGLE",0,"","素手で殴った敵を爆破する"],
 ["STEALTH","stealth.silent","サイレント","TOGGLE",0,"","周りの音を消す（もう一度で解除）"],
 ["STEALTH","stealth.hide","透明化","PASSIVE",0,"","スニーク長押し・敵に攻撃を当てると透明になる"],
+["STEALTH","stealth.gokan","五感封界","PRESS",0,"","周りの者の五感と感知の能力を封じるドームを作る"],
 ["CLONE","clone.spawn","分身","PRESS",0,"","分身を出す"],
 ["CLONE","clone.swap","位置替え","PRESS",0,"","分身と位置を入れ替える"],
 ["CLONE","clone.mode","行動の切り替え","TOGGLE",0,"","ものまね ⇔ アイテム"],
@@ -818,6 +825,7 @@ const SKILLS=[
 ["SHADOW","shadow.dive","影渡り","TOGGLE",1,"","影に潜る（もう一度で出る）"],
 ["SHADOW","shadow.sew","影縫い","TOGGLE",0,"","影縫いの入・切"],
 ["SHADOW","shadow.steal","影奪い","TOGGLE",1,"","影奪いの入・切"],
+["SHADOW","shadow.kokkan","黒棺","PRESS",0,"","5秒の詠唱のあと、照準を合わせた敵を黒い箱の重力空間で押しつぶす"],
 ["LAW","law.enact","立法","PRESS",0,"OAK_SIGN","見ている看板の法律を広める"],
 ["LAW","law.repeal","廃止","PRESS",1,"","見ている自分の法律の看板を廃止する"],
 ["LAW","law.trial","裁判","PRESS",0,"","照準を合わせた敵を裁判にかける"]];
@@ -1108,6 +1116,13 @@ const G={};
                             "範囲の中にいる人には、範囲の外で鳴った音も聞こえない。",
                             "範囲は青いドームで、遠くからでも見える。",
                             "範囲の中で起きた振動（足音・ブロックを壊すなど）には、スカルクセンサー・スカルクシュリーカー・ウォーデンが反応しない。"),
+                    active("五感封界", "技スロット", "終わってから300秒",
+                            "使った場所を中心に、半径16ブロックのドームを作る（30秒。範囲は動かない）。自分が死ぬと、そこで消える。",
+                            "ドームの中にいる自分以外の者（プレイヤー・Mob）は、状態異常「封感」になり、五感と感知の能力を封じられる。",
+                            "視覚: 盲目・暗闇になる。Mobは誰も見えなくなり、狙っていた相手も見失い、新しく狙えない。",
+                            "聴覚: プレイヤーには音が一切聞こえない。ドームの中の振動は、スカルクセンサー・ウォーデンにも伝わらない。",
+                            "嗅覚: ウォーデンなども、においで相手に気づけない。",
+                            "感知: 索敵・情報系の能力の技が使えない。探知・追跡などの光や、鑑定の表示も出ない。"),
                     info("左下に透明化までの時間とサイレントの状態。"));
             G.CLONE = guide("自分と同じ姿の分身をあやつる。",
                     active("分身", "技スロット", null,
@@ -1590,6 +1605,12 @@ const G={};
                     active("影奪い", "スニーク＋" + "技スロット" + "で入・切", "奪ってから30秒",
                             "入の間、はさみで敵を攻撃すると影を奪う（影が描かれなくなる）。",
                             "影を奪われた敵は、アンデッドと同じく日の光の下で燃える（かぶり物をしていれば燃えない）。3分で影は戻る。"),
+                    active("黒棺", "技スロット（敵に照準を合わせる）", "押しつぶし終わってから300秒",
+                            "照準を合わせた敵（32ブロックまで）に向けて、5秒間詠唱する。詠唱の言葉は1行ずつ、自分と周り32ブロックのプレイヤーに出る。",
+                            "「滲み出す混濁の紋章」「不遜なる狂気の器」「湧き上がり・否定し」「痺れ・瞬き」「眠りを妨げる」「爬行する鉄の王女」「絶えず自壊する泥の人形」「結合せよ　反発せよ」「地に満ち　己の無力を知れ‼」",
+                            "詠唱が終わると、その敵の場所に黒い箱の形の重力空間（横5ブロック・高さ5ブロック）を作り、中にいる敵を押しつぶす。",
+                            "箱の中の敵は2秒間、床に押さえつけられて箱の外へ出られず、0.5秒ごとに4ダメージ、最後に20ダメージを受ける。",
+                            "詠唱中に相手が死ぬ・48ブロックより離れる・自分が倒れると、詠唱は途切れる（クールダウンにはならない）。"),
                     info("ホットバーの左に、8つの技の状態とクールダウン、ドッペルマンのHP。"));
             G.LAW = guide("法律を作り、敵（プレイヤー・Mob）を裁く。",
                     active("立法", "看板に法律を書き、その看板を見て " + "技スロット"
@@ -1626,6 +1647,7 @@ const G={};
             G.WEATHER = guide("天気を自在に操る。天気の力で、炎・水・氷・雷・風の術や、雲に乗る・雪で身を守る術を使う。",
                     active("ウェザーリポート", "技スロット" + "で天気を選ぶ画面を開き、天気を押す", "1分",
                             "晴天・降雨・雷雨・落雷・降雪・濃霧・砂嵐・灼熱・吹雪・暴風から1つを選んで呼び寄せる。呼び寄せた天気は5分続く。",
+                            "ネザー・ジ・エンドでは使えない（天気を選んでも変わらない）。",
                             "晴天・降雨・雷雨・降雪はふつうの天気に変える（呼び寄せた降雪は、どのバイオームでも雪が降る）。",
                             "暴風を呼び寄せても、今の雨・雷雨はそのまま続く。",
                             "呼び寄せた新しい天気（落雷・濃霧・砂嵐・灼熱・吹雪・暴風）は、バイオームに関係なくどこでも起こる。",
@@ -1665,6 +1687,7 @@ const G={};
                             "落雷: 雷（14・雷と強い鈍化・麻痺）／降雪: 氷（10・鈍化・凍結）／吹雪: 氷（14・氷に閉じ込める・凍結）／砂嵐: 岩（12・盲目）／暴風: 風（12。ウィンドチャージの強い版で、まわりのもの（自分も）を大きく吹き飛ばす）",
                             "濃霧: 霧（8・広い範囲に盲目と弱体化。当たった敵の良い効果（バフ）を消す）／天気のない世界: ノーマル（6）"),
                     active("神の裁き", "技スロット", "300秒",
+                            "自分のいる所の天気が雷雨か落雷のときだけ使える。",
                             "6秒の間、自分を中心に50ブロックの範囲へ、たくさんの雷をランダムに落とし続ける（0.1秒に3本。3本に1本は敵をねらう）。",
                             "1本ごとにダメージ16と炎上・麻痺（1レベル）。自分には当たらず、火事にもならない。"),
                     active("筋斗雲", "技スロット", "降りてから5秒",
@@ -1702,7 +1725,7 @@ const G={};
                     passive("スケルトンの体", "移動速度が少し高い（+12%）。防御力が少し低い（-2）。"),
                     passive("弓の名手", "弓・クロスボウを使っても耐久力が減らない。",
                             "矢が1本あれば、減らずに無限に撃てる（撃った矢は拾えない）。"));
-            G.INFECTION = G.LIQUEFY = G.INFINITY = G.SPIRAL = G.GAS = G.TRUMP = G.CLOWN = G.LIBRARY = G.MONSTER = G.CONFIRM = G.AWAKENING = G.SECRET = G.CRYSTAL = G.NATURE = G.ALCHEMY = G.FAITH = G.AREA = G.PARASITE = guide(
+            G.INFECTION = G.LIQUEFY = G.INFINITY = G.SPIRAL = G.GAS = G.TRUMP = G.CLOWN = G.LIBRARY = G.MONSTER = G.CONFIRM = G.AWAKENING = G.SECRET = G.CRYSTAL = G.NATURE = G.ALCHEMY = G.FAITH = G.AREA = G.PARASITE = G.GAME = G.STRETCH = G.HAMMER = G.CAMOUFLAGE = G.DESTRUCTION = guide(
                     "（未開発）この能力はまだ作られていません。今後追加される予定です。");
             G.WEREWOLF = guide("人と獣のあいだに生きる。",
                     passive("人狼の体", "常に発動: 最大HP+10（5ハート）・攻撃力+3・防御力+4。"),
