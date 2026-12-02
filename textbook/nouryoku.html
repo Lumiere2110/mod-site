@@ -165,6 +165,12 @@ mark { background: color-mix(in srgb, var(--accent) 28%, transparent); color: in
 #tocToggle { display: none; }
 /* 能力の中の区切り（概要・パッシブスキル・スキル・画面の表示・技スロット） */
 .ab-sec { margin-top: 14px; }
+.opsw { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+.opsw button { border: 0; background: transparent; color: var(--muted); font: inherit; font-size: 13px; font-weight: 700; padding: 2px 12px; cursor: pointer; }
+.opsw button.sel { background: var(--c); color: var(--paper); }
+.ab-op { display: none; border: 1px dashed var(--c); border-radius: 10px; padding: 6px 14px 4px; }
+.ab-op ul { margin: 4px 0; padding-left: 20px; }
+article.op .ab-op { display: block; }
 .ab-sec > h5 { margin: 0 0 2px; font-size: 14px; letter-spacing: .08em; color: var(--muted); font-weight: 700; display: flex; align-items: center; gap: 8px; }
 .ab-sec > h5::after { content: ""; flex: 1; border-top: 1px solid var(--line); }
 .ab-head .anchor { color: var(--muted); text-decoration: none; font-size: 18px; opacity: .55; }
@@ -245,7 +251,7 @@ html.big-sb #toTop { right: 40px; }
   <nav class="toc" id="toc"></nav>
   <main id="main">
     <header class="hero">
-      <div class="kicker">NOURYOKU MOD・v2.9.23</div>
+      <div class="kicker">NOURYOKU MOD・v2.9.24</div>
       <h1>能力mod 教科書</h1>
       <p>Minecraft（NeoForge）用の「能力」mod で作ったものを、ゲーム内の説明画面（Nキー）と同じ内容から、ひとつ残らず細かくまとめた本です。プレイヤーは1人1つの能力を持ち、それぞれの能力には、いつも効いている力（パッシブスキル）と、自分で使う技（スキル）があります。</p>
       <div class="stats" id="stats"></div>
@@ -391,6 +397,7 @@ html.big-sb #toTop { right: 40px; }
           <tr><th>言葉</th><th>意味</th></tr>
           <tr><td><b>能力</b></td><td>プレイヤーが1人1つだけ持つ特別な力。<code>/nouryoku</code> で選ぶ。</td></tr>
           <tr><td><b>系統</b></td><td>能力の大まかな分け方（攻撃系・防御・回復系など）。第3章に一覧。</td></tr>
+          <tr><td><b>OPモード</b></td><td>/nouryoku gamerule OP on（OPだけ）で入る、すべての能力がずっと強くなるモード。各能力の「通常／OP」で違いを見られる。</td></tr>
           <tr><td><b>細分類</b></td><td>系統の中の、似た能力のまとまり（攻撃系なら 射撃・弾道操作／爆発・範囲攻撃／近接・暗殺）。</td></tr>
           <tr><td><b>敵</b></td><td>プレイヤーとMobの両方。説明で「敵」と書いてあれば、どちらにも効く。</td></tr>
           <tr><td><b>Mob</b></td><td>プレイヤー以外の生き物（ゾンビ・村人・動物など）。</td></tr>
@@ -2206,6 +2213,15 @@ const G={};
             G.POWERLESS = guide("何の能力も持たない。常にふつうの状態。",
                     passive("無能", "常に発動: 能力の効果も技もない。ふつうのプレイヤーと同じ状態。"));
             G.NONE = guide("まだ能力を選んでいません。/nouryoku で選べます。");
+const OP_COMMON=[
+            "OPモード（/nouryoku gamerule OP on）の間は、すべての能力がずっと強くなる。",
+            "技のクールダウンが1/" + 4 + "になる。",
+            "能力者が与えるダメージが" + 1.8 + "倍になる。"];
+const OP={};
+OP.FLASH=["瞬身: 見ている所（" + 300.0
+                    + "ブロックまで）へ一瞬で移動する。"];
+OP.GRAVITY=["ブラックホール: 範囲" + 30.0 + "ブロック、"
+                    + 300 / 20 + "秒続く（ダメージは" + 1.8 + "倍）。"];
 
 </script>
 <script>
@@ -2312,7 +2328,9 @@ const G={};
     const counts = [passives.length && 'パッシブスキル' + passives.length, actives.length && 'スキル' + actives.length, slots.length && '技スロット' + slots.length].filter(Boolean).join('・');
     let h = '<article class="ability" id="ab-' + a.id + '" style="--c:var(--c-' + c + ')"><div class="ab-head"><div class="titlerow">' + abilityIcon(a) + '<div class="row">'
       + '<h4>' + esc(a.name) + '</h4><a class="anchor" href="#ab-' + a.id + '" title="この能力へのリンク" aria-label="' + esc(a.name) + 'へのリンク">#</a>'
-      + '<span class="tag">' + esc(a.sub && a.sub !== a.cat ? a.cat + '／' + a.sub : a.cat) + '</span><span class="meta">ID: ' + esc(a.id) + '</span>' + (counts ? '<span class="counts">' + counts + '</span>' : '') + '</div></div>';
+      + '<span class="tag">' + esc(a.sub && a.sub !== a.cat ? a.cat + '／' + a.sub : a.cat) + '</span><span class="meta">ID: ' + esc(a.id) + '</span>' + (counts ? '<span class="counts">' + counts + '</span>' : '')
+      + (a.en === 'POWERLESS' ? '' : '<span class="opsw" role="group" aria-label="通常とOPモードの切り替え"><button type="button" class="sel" data-op="0">通常</button><button type="button" data-op="1">OP</button></span>')
+      + '</div></div>';
     h += '</div><div class="ab-body"><div class="ab-sec"><h5>概要</h5>';
     if (g && g.summary) h += '<p class="summary" style="margin:4px 0">' + esc(g.summary) + '</p>';
     if (a.desc) h += '<p class="desc" style="color:var(--muted);margin:0">' + esc(a.desc) + '</p>';
@@ -2322,6 +2340,11 @@ const G={};
       h += '</div>';
     }
     h += '</div>';
+    if (a.en !== 'POWERLESS') {
+      const notes = [...OP_COMMON, ...(OP[a.en] || [])];
+      h += '<div class="ab-sec ab-op"><h5>OPモードでの違い</h5><ul>' + notes.map(n => '<li>' + esc(n) + '</li>').join('') + '</ul>'
+        + (OP[a.en] ? '' : '<p style="color:var(--muted);margin:2px 0 6px;font-size:14px">この能力だけの強化は、まだない（共通の強化だけ）。</p>') + '</div>';
+    }
     if (passives.length) h += '<div class="ab-sec"><h5>パッシブスキル（いつも効く）</h5>' + passives.map((s, i) => renderSkill(a, s, 'パッシブスキル' + (i + 1))).join('') + '</div>';
     if (actives.length) h += '<div class="ab-sec"><h5>スキル（自分で使う）</h5>' + actives.map((s, i) => renderSkill(a, s, 'スキル' + (i + 1))).join('') + '</div>';
     if (infos.length) h += '<div class="ab-sec"><h5>画面の表示</h5>' + infos.map(s => renderSkill(a, s, '表示')).join('') + '</div>';
@@ -2374,6 +2397,14 @@ const G={};
   const skillCount = ABILITIES.reduce((n, a) => { const g = G[a[0]]; return n + (g ? g.skills.filter(s => s.kind !== 'INFO').length : 0); }, 0);
   el('stats').innerHTML = [[playable, '選べる能力'], [CATS.length, '系統'], [CATS.reduce((n, c) => n + c[3].length, 0), '細分類'], [skillCount, 'パッシブスキル・スキル'], [SKILLS.length, '技スロットの技'], [MOBPOWERS.length, '捕食のMobの力'], [(byCat['未開発'] || []).length, '未開発の能力']]
     .map(([n, l]) => '<div class="stat"><b>' + n + '</b><span>' + l + '</span></div>').join('');
+
+  // 通常／OP の切り替え（能力ごと）
+  document.addEventListener('click', e => {
+    const b = e.target.closest('.opsw button');
+    if (!b) return;
+    b.closest('article.ability').classList.toggle('op', b.dataset.op === '1');
+    for (const x of b.parentElement.children) x.classList.toggle('sel', x === b);
+  });
 
   // 検索
   const articles = [...document.querySelectorAll('article.ability')];
