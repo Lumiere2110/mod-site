@@ -1,6 +1,6 @@
 # Lumiere Mods
 
-Minecraft 26.4 / NeoForge 用の自作Mod配布ページ。
+Minecraft 26.4.1 / NeoForge 用の自作Mod配布ページ。
 
 - `index.html` … ページ本体（Mod情報は中の `MODS` 配列）
 - `downloads/` … 配布するjar

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lumiere Mods</title>
-<meta name="description" content="Minecraft 26.4 / NeoForge 用の自作Mod配布ページ">
+<meta name="description" content="Minecraft 26.4.1 / NeoForge 用の自作Mod配布ページ">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
@@ -132,8 +132,8 @@ footer{margin:64px 0 0;border-top:1px solid var(--line);padding:24px 0 40px;colo
     <h1 class="pix">自作Mod 配布所</h1>
     <p>Minecraft に新しい遊びを足す自作Modを置いています。気になるものをダウンロードして <code>mods</code> フォルダに入れるだけで使えます。</p>
     <div class="badges">
-      <span class="badge">Minecraft 26.4</span>
-      <span class="badge">NeoForge 26.4.0.31-beta</span>
+      <span class="badge">Minecraft 26.4.1</span>
+      <span class="badge">NeoForge 26.4.1.0-beta</span>
       <span class="badge" id="countBadge"></span>
     </div>
   </div>
@@ -151,7 +151,7 @@ footer{margin:64px 0 0;border-top:1px solid var(--line);padding:24px 0 40px;colo
   <section class="block" id="install">
     <h2 class="pix">入れ方</h2>
     <ol class="steps">
-      <li><b>NeoForge を入れる</b><br>NeoForge 公式サイトから Minecraft 26.4 用のインストーラーを入手して実行し、「Install client」を選びます。</li>
+      <li><b>NeoForge を入れる</b><br>NeoForge 公式サイトから Minecraft 26.4.1 用のインストーラーを入手して実行し、「Install client」を選びます。</li>
       <li><b>Modをダウンロード</b><br>このページの「ダウンロード」ボタンから <code>.jar</code> ファイルを保存します。</li>
       <li><b>mods フォルダに入れる</b><br><code>%appdata%\.minecraft\mods</code> に jar を入れます（フォルダがなければ作ります）。</li>
       <li><b>起動</b><br>ランチャーで NeoForge のプロファイルを選んでプレイ。</li>
@@ -208,7 +208,7 @@ const MODS = [
     ]
   },
   {
-    id:"shokugyou", name:"Shokugyou", ja:"職業", icon:"⚔️", version:"1.6.0", file:"shokugyou-1.6.0.jar", size:"82 KB",
+    id:"shokugyou", name:"Shokugyou", ja:"職業", icon:"⚔️", version:"1.6.1", file:"shokugyou-1.6.1.jar", size:"82 KB",
     cat:"能力・職業", client:true,
     summary:[
       "剣士・アーチャー・白魔導士・黒魔導士・召喚士・忍者から職業を選ぶ",
@@ -224,7 +224,7 @@ const MODS = [
     ]
   },
   {
-    id:"mahou", name:"Magic Weapons", ja:"魔法の武器", icon:"🪄", version:"1.1.0", file:"mahou-1.1.0.jar", size:"24 KB",
+    id:"mahou", name:"Magic Weapons", ja:"魔法の武器", icon:"🪄", version:"1.1.1", file:"mahou-1.1.1.jar", size:"24 KB",
     cat:"アイテム", client:false,
     summary:[
       "炎の剣: 攻撃した敵を5秒間燃やす",
@@ -240,7 +240,7 @@ const MODS = [
     ]
   },
   {
-    id:"programming", name:"Programming", ja:"ゲーム内プログラミング", icon:"🤖", version:"1.1.0", file:"programming-1.1.0.jar", size:"124 KB",
+    id:"programming", name:"Programming", ja:"ゲーム内プログラミング", icon:"🤖", version:"1.1.1", file:"programming-1.1.1.jar", size:"124 KB",
     cat:"ブロック", client:true,
     summary:[
       "ブロック「コンピューター」と「ロボット」を追加",
@@ -255,7 +255,7 @@ const MODS = [
     ]
   },
   {
-    id:"battle", name:"Battle", ja:"1対1の対戦", icon:"🏆", version:"1.1.0", file:"battle-1.1.0.jar", size:"22 KB",
+    id:"battle", name:"Battle", ja:"1対1の対戦", icon:"🏆", version:"1.1.1", file:"battle-1.1.1.jar", size:"22 KB",
     cat:"マルチプレイ", client:false, serverOnly:true,
     summary:[
       "/battle <相手> で1対1の対戦を申し込む",
@@ -270,7 +270,7 @@ const MODS = [
     ]
   },
   {
-    id:"hostileall", name:"Hostile All", ja:"全Mob敵対", icon:"💀", version:"1.5.0", file:"hostileall-1.5.0.jar", size:"16 KB",
+    id:"hostileall", name:"Hostile All", ja:"全Mob敵対", icon:"💀", version:"1.5.1", file:"hostileall-1.5.1.jar", size:"16 KB",
     cat:"Mob", client:false, conflict:"mobwars",
     summary:[
       "すべてのMobがプレイヤーに敵対する",
@@ -285,7 +285,7 @@ const MODS = [
     ]
   },
   {
-    id:"mobwars", name:"Mob Wars", ja:"Mob同士の戦争", icon:"🐺", version:"1.1.0", file:"mobwars-1.1.0.jar", size:"8 KB",
+    id:"mobwars", name:"Mob Wars", ja:"Mob同士の戦争", icon:"🐺", version:"1.1.1", file:"mobwars-1.1.1.jar", size:"8 KB",
     cat:"Mob", client:false, conflict:"hostileall",
     summary:[
       "Mob同士が攻撃し合う（同じ種類同士は攻撃しない）",
